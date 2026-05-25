@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message from Sam</title>
+    <!-- CSS stylesheet link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating interactive heart particles canvas (used in Radha Krishna theme too) -->
+    <canvas id="heartCanvas"></canvas>
+    
+    <!-- Peacock Decor Elements for Radha Krishna Theme -->
+    <svg class="peacock-decor peacock-left" width="150" height="200" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50,180 Q30,100 50,20 Q70,100 50,180" fill="#00b4d8" opacity="0.8"/>
+        <circle cx="50" cy="40" r="15" fill="#f39c12"/>
+        <circle cx="50" cy="40" r="8" fill="#023e8a"/>
+    </svg>
+    <svg class="peacock-decor peacock-right" width="180" height="220" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50,180 Q30,100 50,20 Q70,100 50,180" fill="#16a085" opacity="0.8"/>
+        <circle cx="50" cy="40" r="15" fill="#f39c12"/>
+        <circle cx="50" cy="40" r="8" fill="#023e8a"/>
+    </svg>
+
+    <!-- Main dynamic deck container -->
+    <div class="container">
+
+        <!-- Slide 1: Welcome -->
+        <div class="card active" id="slide1">
+            <div class="emoji-header" id="emoji1">💌</div>
+            <h1>Hiiii AMANAT ,</h1>
+            <p>I want to tell something important to you</p>
+            <div class="btn-group">
+                <button class="btn btn-primary-action" onclick="goToSlide(2)">
+                    Hie 👋
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Premise -->
+        <div class="card" id="slide2">
+            <div class="emoji-header" id="emoji2">💭</div>
+            <h1>Just listen for a second...</h1>
+            <p>It's been on my mind for a while now, and I just had to share it...</p>
+            <div class="btn-group">
+                <button class="btn btn-primary-action" onclick="goToSlide(3)">
+                    WHAT..? 😳
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide 3: The Confession Build-up -->
+        <div class="card" id="slide3">
+            <div class="emoji-header" id="emoji3">✨</div>
+            <h1>Hope for a positive response from your side...</h1>
+            <div class="btn-group">
+                <button class="btn btn-primary-action" onclick="goToSlide('4')">
+                    WAIT HAVE SOME PATIENCE 😊
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide 4: The Proposal (Big Question) - Theme Reveal -->
+        <div class="card" id="slide4">
+            <!-- Loader Overlay to show sending status -->
+            <div class="loader-overlay" id="submitLoader">
+                <div class="spinner"></div>
+                <div class="loader-text">Sending your response... ✉️</div>
+            </div>
+
+            <div class="emoji-header" id="emoji4">💕</div>
+            <h1>I LIKE YOU <span class="highlight">AMANAT</span> 💕</h1>
+            <p>What do you say? 👇</p>
+            
+            <div class="btn-group">
+                <button class="btn btn-option" onclick="handleInitialResponse('likeToo')">
+                    1. I LIKE YOU TOO 💖
+                </button>
+                <button class="btn btn-option" onclick="handleInitialResponse('needThink')">
+                    2. WE NEED TO KNOW EACH OTHER MORE / I NEED TO THINK 🤔
+                </button>
+                <button class="btn btn-option" onclick="handleInitialResponse('sorry')">
+                    3. 🙄😐I'm sorry Sam, 🥺😓
+                </button>
+            </div>
+            
+            <textarea id="commentBox" class="comment-box" rows="3" placeholder="You are free to share your views on this ✍️" style="margin-top: 20px;"></textarea>
+        </div>
+
+        <!-- Slide 4b: Are You Sure? -->
+        <div class="card" id="slide4b">
+            <div class="emoji-header">🥺</div>
+            <h1>ARE YOU SURE? 🥺</h1>
+            <p>Please reconsider... Are you completely sure about this?</p>
+            <div class="btn-group btn-group-row">
+                <button class="btn btn-option" onclick="handleAreYouSure('YES')">
+                    YES
+                </button>
+                <button class="btn btn-primary-action" onclick="handleAreYouSure('NO')">
+                    NO
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide 4c: Think One More Time -->
+        <div class="card" id="slide4c">
+            <div class="emoji-header">🙏</div>
+            <h1>PLEASE THINK ONE MORE TIME 🙏</h1>
+            <p>I would really appreciate it if you gave it another thought...</p>
+            <div class="btn-group btn-group-row">
+                <button class="btn btn-primary-action" onclick="handleThinkMore('OK')">
+                    OK
+                </button>
+                <button class="btn btn-option" onclick="handleThinkMore('NO')">
+                    NO
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide 5: Thank You / Confirmation -->
+        <div class="card" id="slide5">
+            <div class="emoji-header" id="finalEmoji">✨</div>
+            <h1 id="finalHeading">Thank you!</h1>
+            <p id="finalText">Your response has been saved. 💖</p>
+        </div>
+
+    </div>
+
+    <!-- Floating Background Audio Control (Only visible in Theme) -->
+    <div class="audio-control muted" id="audioToggle" onclick="toggleAudio()">
+        <div class="audio-waves" id="audioWaves" style="display: none;">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+        </div>
+        <svg id="audioIcon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM12 4L9.91 6.09 12 8.18V4zm-8 8H6l5 5v-5.18l-5-5H4v10zm16.5 0c0 3.07-1.9 5.7-4.62 6.75l1.07 1.07C20.3 19.95 22.5 12c0-4.22-2.2-7.95-5.36-9.82l-1.07 1.07c2.72 1.05 4.62 3.68 4.62 6.75zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3z"/>
+        </svg>
+    </div>
+
+    <!-- Soft, copyright-free piano instrumental loop -->
+    <audio id="bgMusic" loop src="https://assets.mixkit.co/music/preview/mixkit-delicate-piano-126.mp3"></audio>
+
+    <!-- JS script references -->
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
